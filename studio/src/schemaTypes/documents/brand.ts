@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {validateSlug} from '../shared/slug'
 
 export default defineType({
   name: 'brand',
@@ -20,7 +21,7 @@ export default defineType({
         source: 'name',
         maxLength: 96,
       },
-      validation: (Rule) => Rule.required(),
+      validation: validateSlug(),
     }),
     defineField({
       name: 'logo',

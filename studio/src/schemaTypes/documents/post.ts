@@ -2,6 +2,7 @@ import {DocumentTextIcon} from '@sanity/icons'
 import {format, parseISO} from 'date-fns'
 import {defineField, defineType} from 'sanity'
 import {languageField, isUniquePerLanguage} from '../shared/i18n'
+import {validateSlug} from '../shared/slug'
 
 /**
  * Post schema.  Define and edit the fields for the 'post' content type.
@@ -31,7 +32,7 @@ export const post = defineType({
         maxLength: 96,
         isUnique: isUniquePerLanguage,
       },
-      validation: (rule) => rule.required(),
+      validation: validateSlug(),
     }),
     defineField({
       name: 'content',
