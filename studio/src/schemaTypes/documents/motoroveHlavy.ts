@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {languageField, isUniquePerLanguage} from '../shared/i18n'
 import {ComponentIcon} from '@sanity/icons'
+import {validateSlug} from '../shared/slug'
 
 /**
  * Motorové hlavy (Engine heads) document schema.
@@ -27,7 +28,7 @@ export const motoroveHlavy = defineType({
       description:
         'Formát: [značka]-[objem]-[palivo]-[kód-motoru]-[rok] → např. ford-2-2-tdci-p8fa-2018. Rok výroby odliší hlavy se stejným kódem. Pokud jsou dvě se stejným rokem, přidej číslo: ford-2-2-tdci-p8fa-2018-2. Vynech výkon (KW) a emisní normu (EU4).',
       type: 'slug',
-      validation: (Rule) => Rule.required(),
+      validation: validateSlug(),
       options: {
         source: 'name',
         maxLength: 96,

@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {DocumentIcon} from '@sanity/icons'
 import {languageField, isUniquePerLanguage} from '../shared/i18n'
+import {validateSlug} from '../shared/slug'
 
 /**
  * Page schema.  Define and edit the fields for the 'page' content type.
@@ -25,7 +26,7 @@ export const page = defineType({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
-      validation: (Rule) => Rule.required(),
+      validation: validateSlug({allow: ['/']}),
       options: {
         source: 'name',
         maxLength: 96,

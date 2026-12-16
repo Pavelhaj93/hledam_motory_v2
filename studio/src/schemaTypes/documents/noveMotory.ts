@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {languageField, isUniquePerLanguage} from '../shared/i18n'
 import {CogIcon} from '@sanity/icons'
+import {validateSlug} from '../shared/slug'
 
 /**
  * Nové motory (New engines) document schema.
@@ -27,7 +28,7 @@ export const noveMotory = defineType({
       description:
         'Formát: [značka]-[objem]-[palivo]-[kód-motoru]-[rok] → např. ford-2-2-tdci-p8fa-2018. Rok výroby odliší motory se stejným kódem. Pokud jsou dva se stejným rokem, přidej číslo: ford-2-2-tdci-p8fa-2018-2. Vynech výkon (KW) a emisní normu (EU4).',
       type: 'slug',
-      validation: (Rule) => Rule.required(),
+      validation: validateSlug(),
       options: {
         source: 'name',
         maxLength: 96,
