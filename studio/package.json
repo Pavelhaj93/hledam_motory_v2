@@ -22,6 +22,7 @@
     "@sanity/client": "^7.23.0",
     "@sanity/document-internationalization": "^6.2.5",
     "@sanity/icons": "^3.7.4",
+    "@sanity/language-filter": "5.0.4",
     "@sanity/vision": "^6.3.0",
     "date-fns": "^4.1.0",
     "pluralize-esm": "^9.0.5",
