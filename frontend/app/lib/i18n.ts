@@ -110,6 +110,17 @@ export const categoryPathByType: Record<string, Record<Locale, string>> = {
   turbodmychadlo: {'cs': 'katalog/turbodmychadla', 'de-AT': 'katalog/turbolader'},
 }
 
+/** Brand landing page path per locale (no leading slash, NO locale prefix). Keep in sync with i18n/routing.ts. */
+export const brandPathSegment: Record<Locale, string> = {
+  'cs': 'motory',
+  'de-AT': 'motoren',
+}
+
+/** Host-relative brand landing path with locale prefix, e.g. `/at/motoren/citroen`. */
+export function brandLandingPath(locale: Locale, brandSlug: string): string {
+  return `/${withLocalePrefix(locale, `${brandPathSegment[locale]}/${brandSlug}`)}`
+}
+
 /** Returns true for a valid supported locale. */
 export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (locales as readonly string[]).includes(value)

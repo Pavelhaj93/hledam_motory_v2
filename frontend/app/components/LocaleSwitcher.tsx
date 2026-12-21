@@ -23,7 +23,14 @@ const LABELS: Record<string, string> = {
  * `<link rel="alternate" hreflang>` URL — absolute and, on product pages, carrying the
  * translated slug. Falls back to the other domain's home page.
  */
-export default function LocaleSwitcher({className = ''}: {className?: string}) {
+export default function LocaleSwitcher({
+  className = '',
+  tone = 'light',
+}: {
+  className?: string
+  /** `dark` = on the dark top bar of the header. */
+  tone?: 'light' | 'dark'
+}) {
   const locale = useLocale()
   const pathname = usePathname()
   const params = useParams()
@@ -55,7 +62,13 @@ export default function LocaleSwitcher({className = ''}: {className?: string}) {
           disabled={isPending}
           aria-current={l === locale ? 'true' : undefined}
           className={`px-2 py-1 text-sm rounded transition-opacity disabled:opacity-40 disabled:cursor-wait ${
-            l === locale ? 'font-semibold text-red-600' : 'text-gray-600 hover:text-red-600'
+            tone === 'dark'
+              ? l === locale
+                ? 'font-semibold text-white'
+                : 'text-gray-300 hover:text-white'
+              : l === locale
+                ? 'font-semibold text-red-600'
+                : 'text-gray-600 hover:text-red-600'
           }`}
         >
           {LABELS[l] ?? l}

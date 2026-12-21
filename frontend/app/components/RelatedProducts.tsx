@@ -35,18 +35,18 @@ export default function RelatedProducts({
   }
 
   return (
-    <div className="mt-16">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">{heading}</h3>
+    <div className="mt-12">
+      <h2 className="mb-5 text-2xl font-extrabold text-gray-900">{heading}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {products.map((product) => (
           <Link key={product._id} href={`${categoryHref}/${product.slug}`} className="group">
-            <div className="bg-white rounded-xl shadow-sm border hover:shadow-lg transition-shadow h-full flex flex-col">
-              <div className="aspect-square w-full overflow-hidden rounded-t-xl bg-gray-100">
+            <div className="bg-white rounded-[14px] border border-gray-200 hover:shadow-lg transition-shadow h-full flex flex-col overflow-hidden">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100">
                 {product.images?.[0] ? (
                   <Image
-                    src={urlForImage(product.images[0])?.width(300).height(300).url() || ''}
+                    src={urlForImage(product.images[0])?.width(400).height(300).url() || ''}
                     alt={product.name ?? ''}
-                    width={300}
+                    width={400}
                     height={300}
                     className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-200"
                   />

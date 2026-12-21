@@ -32,6 +32,40 @@ export const settings = defineType({
       validation: (rule) => rule.required().regex(/^\+?\d[\d\s]{7,}$/),
     }),
     defineField({
+      name: 'warrantyMonths',
+      title: 'Záruka (měsíce)',
+      description:
+        'Záruka na repasované motory. Zobrazí se v hlavičce, na homepage, na detailu produktu (pokud produkt nemá vlastní záruku) a na stránkách značek.',
+      type: 'number',
+      initialValue: 6,
+      validation: (rule) => rule.min(1).max(60).integer(),
+    }),
+    defineField({
+      name: 'openingHours',
+      title: 'Provozní doba',
+      description: 'Krátce, např. „Po–Pá 8–16“. Zobrazí se v hlavičce a v pruhu „Zavolejte“.',
+      type: 'string',
+    }),
+    defineField({
+      name: 'responseTime',
+      title: 'Kdy se ozveme',
+      description: 'Text pod poptávkovým formulářem, např. „Ozveme se co nejdříve.“',
+      type: 'string',
+    }),
+    defineField({
+      name: 'deliveryTime',
+      title: 'Dodací lhůta',
+      description: 'Např. „dle domluvy“ nebo „do 3 dnů“. Zobrazí se u dopravy na homepage a na detailu.',
+      type: 'string',
+    }),
+    defineField({
+      name: 'refurbIncluded',
+      title: 'Co je v ceně repase',
+      description: 'Seznam úkonů a dílů v ceně repasovaného motoru. Zobrazí se na homepage a na detailu repasovaného motoru.',
+      type: 'array',
+      of: [defineArrayMember({type: 'string'})],
+    }),
+    defineField({
       name: 'dic',
       title: 'DIČ',
       description: 'Daňové identifikační číslo (DIČ) — zobrazí se ve footeru a na kontaktní stránce.',

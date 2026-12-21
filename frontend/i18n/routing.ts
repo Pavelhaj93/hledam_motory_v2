@@ -73,6 +73,11 @@ export const routing = defineRouting({
       'cs': '/katalog/motorove-hlavy/[slug]',
       'de-AT': '/katalog/zylinderkoepfe/[slug]',
     },
+    // Brand landing pages (SEO, 2026-12 redesign); the brand slug is shared by both locales.
+    '/motory/[brand]': {
+      'cs': '/motory/[brand]',
+      'de-AT': '/motoren/[brand]',
+    },
     '/cookies': '/cookies',
     '/ochrana-osobnich-udaju': {
       'cs': '/ochrana-osobnich-udaju',

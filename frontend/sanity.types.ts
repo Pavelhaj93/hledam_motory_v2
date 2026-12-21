@@ -98,6 +98,134 @@ export type Link = {
   openInNewTab?: boolean
 }
 
+export type BrandLandingCopy = {
+  _type: 'brandLandingCopy'
+  h1?: string
+  intro?: string
+  seoText?: BlockContent
+  faq?: Array<
+    {
+      _key: string
+    } & FaqItem
+  >
+}
+
+export type FaqItem = {
+  _type: 'faqItem'
+  question: string
+  answer: string
+}
+
+export type CallBand = {
+  _type: 'callBand'
+  heading?: string
+  subheading?: string
+  buttonText?: string
+}
+
+export type FaqSection = {
+  _type: 'faqSection'
+  heading?: string
+  items?: Array<
+    {
+      _key: string
+    } & FaqItem
+  >
+}
+
+export type ReviewsSection = {
+  _type: 'reviewsSection'
+  heading?: string
+  reviews?: Array<{
+    text: string
+    author: string
+    place?: string
+    rating?: number
+    source?: 'Google' | 'Firmy.cz' | 'Facebook' | 'E-mail'
+    _type: 'review'
+    _key: string
+  }>
+}
+
+export type SanityImageAssetReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+}
+
+export type RefurbIncludedSection = {
+  _type: 'refurbIncludedSection'
+  heading?: string
+  lead?: string
+  tradeInTitle?: string
+  tradeInText?: string
+  image?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: 'image'
+  }
+}
+
+export type StepsSection = {
+  _type: 'stepsSection'
+  heading?: string
+  lead?: string
+  steps?: Array<{
+    title: string
+    text?: string
+    _type: 'stepItem'
+    _key: string
+  }>
+}
+
+export type LatestInStock = {
+  _type: 'latestInStock'
+  heading?: string
+  subheading?: string
+  limit?: number
+}
+
+export type BrandGrid = {
+  _type: 'brandGrid'
+  heading?: string
+  subheading?: string
+  showCategories?: boolean
+}
+
+export type TrustStrip = {
+  _type: 'trustStrip'
+  items?: Array<{
+    icon?: 'shield' | 'wrench' | 'truck' | 'star' | 'search' | 'phone'
+    title: string
+    subtitle?: string
+    _type: 'trustItem'
+    _key: string
+  }>
+}
+
+export type HeroInquiry = {
+  _type: 'heroInquiry'
+  badge?: string
+  heading: string
+  lead?: string
+  bullets?: Array<string>
+  ctaText?: string
+  image?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  }
+  searchHeading?: string
+  searchHelp?: string
+  vinHeading?: string
+}
+
 export type CookieSettingsButton = {
   _type: 'cookieSettingsButton'
   buttonText: string
@@ -142,13 +270,6 @@ export type CategoryGrid = {
     featured?: boolean
     _key: string
   }>
-}
-
-export type SanityImageAssetReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
 }
 
 export type BenefitsSection = {
@@ -362,6 +483,11 @@ export type Settings = {
   language?: string
   title: string
   phone: string
+  warrantyMonths?: number
+  openingHours?: string
+  responseTime?: string
+  deliveryTime?: string
+  refurbIncluded?: Array<string>
   dic?: string
   description?: Array<{
     children?: Array<{
@@ -727,6 +853,28 @@ export type RepasovanyMotor = {
   }
 }
 
+export type Brand = {
+  _id: string
+  _type: 'brand'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name: string
+  slug: Slug
+  logo?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  }
+  isPopular?: boolean
+  landing?: {
+    cs?: BrandLandingCopy
+    deAT?: BrandLandingCopy
+  }
+}
+
 export type Page = {
   _id: string
   _type: 'page'
@@ -740,6 +888,33 @@ export type Page = {
   subheading?: string
   showIntroBanner?: boolean
   pageBuilder?: Array<
+    | ({
+        _key: string
+      } & HeroInquiry)
+    | ({
+        _key: string
+      } & TrustStrip)
+    | ({
+        _key: string
+      } & BrandGrid)
+    | ({
+        _key: string
+      } & LatestInStock)
+    | ({
+        _key: string
+      } & StepsSection)
+    | ({
+        _key: string
+      } & RefurbIncludedSection)
+    | ({
+        _key: string
+      } & ReviewsSection)
+    | ({
+        _key: string
+      } & FaqSection)
+    | ({
+        _key: string
+      } & CallBand)
     | ({
         _key: string
       } & CallToAction)
@@ -831,24 +1006,6 @@ export type Person = {
     alt?: string
     _type: 'image'
   }
-}
-
-export type Brand = {
-  _id: string
-  _type: 'brand'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  name: string
-  slug: Slug
-  logo?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    _type: 'image'
-  }
-  isPopular?: boolean
 }
 
 export type SanityImagePaletteSwatch = {
@@ -963,11 +1120,22 @@ export type AllSanitySchemaTypes =
   | PageReference
   | PostReference
   | Link
+  | BrandLandingCopy
+  | FaqItem
+  | CallBand
+  | FaqSection
+  | ReviewsSection
+  | SanityImageAssetReference
+  | RefurbIncludedSection
+  | StepsSection
+  | LatestInStock
+  | BrandGrid
+  | TrustStrip
+  | HeroInquiry
   | CookieSettingsButton
   | CtaBanner
   | FeatureGrid
   | CategoryGrid
-  | SanityImageAssetReference
   | BenefitsSection
   | HomepageTeaserSection
   | HowItWorksSection
@@ -998,11 +1166,11 @@ export type AllSanitySchemaTypes =
   | StaryMotor
   | NovyMotor
   | RepasovanyMotor
+  | Brand
   | Page
   | PersonReference
   | Post
   | Person
-  | Brand
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -1014,7 +1182,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../frontend/sanity/lib/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings" && language == $locale][0]{title, phone, dic, description, ogImage}
+// Query: *[_type == "settings" && language == $locale][0]{title, phone, dic, description, ogImage, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}
 export type SettingsQueryResult = {
   title: string
   phone: string
@@ -1050,11 +1218,16 @@ export type SettingsQueryResult = {
     metadataBase?: string
     _type: 'image'
   } | null
+  warrantyMonths: number | null
+  openingHours: string | null
+  responseTime: string | null
+  deliveryTime: string | null
+  refurbIncluded: Array<string> | null
 } | null
 
 // Source: ../frontend/sanity/lib/queries.ts
 // Variable: homepageQuery
-// Query: *[_type == "page" && language == $locale && slug.current == "/"][0]{    _id,    _type,    name,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {        ...,        link {          ...,          _type == "link" => {            "page": page->slug.current,            "post": post->slug.current          }        }      },      _type == "infoSection" => {        ...,        content[]{          ...,          markDefs[]{            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "heroSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        secondaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "heroSectionCarousel" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        secondaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "productShowcase" => {        ...      },      _type == "contactSection" => {        ...,        contactInfo {          email,          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),          address,          companyName,          vatNumber        },        formConfiguration {          submitButtonText,          successMessage        }      },      _type == "homepageTeaserSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        secondaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        "products": *[_type == "repasovanyMotor" && language == $locale] | order(_createdAt desc)[0...15]{          _id,          _type,          name,          "slug": slug.current,          images[],          price,          description,          brand->{            name,            logo          },          category        }      },      _type == "howItWorksSection" => {        ...,        ctaLink {          ...,          _type == "link" => {            "page": page->slug.current,            "post": post->slug.current          }        }      },      _type == "benefitsSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "richTextSection" => {        ...,        content[]{          ...,          markDefs[]{            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "categoryGrid" => {        ...,        categories[]{          ...,          "itemCount": select(            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),            0          )        }      },    },  }
+// Query: *[_type == "page" && language == $locale && slug.current == "/"][0]{    _id,    _type,    name,    "pageBuilder": pageBuilder[]{      ...,        _type in ["heroInquiry", "trustStrip", "callBand"] => {      "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}  },  _type == "refurbIncludedSection" => {      "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded},    "fallbackImage": *[_type == "repasovanyMotor" && language == $locale && defined(images[0].asset)] | order(_createdAt desc)[0].images[0]  },  _type == "brandGrid" => {    "brands": *[_type == "brand" && defined(slug.current)]{      _id,      name,      "slug": slug.current,      logo,      isPopular,      "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])    }[count > 0] | order(isPopular desc, count desc, name asc)[0...9],    "counts": {      "repasovanyMotor": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)]),      "novyMotor": count(*[_type == "novyMotor" && language == $locale && defined(slug.current)]),      "staryMotor": count(*[_type == "staryMotor" && language == $locale && defined(slug.current)]),      "turbodmychadlo": count(*[_type == "turbodmychadlo" && language == $locale && defined(slug.current)]),      "motorovaHlava": count(*[_type == "motorovaHlava" && language == $locale && defined(slug.current)])    }  },  _type == "latestInStock" => {    "products": *[_type == "repasovanyMotor" && language == $locale && defined(slug.current) && inStock == true]      | order(_createdAt desc)[0...12]{      _id,      name,      "slug": slug.current,      engineCodes,      power,      compatibility,      price,      "image": images[0]    },    "total": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)])  },      _type == "callToAction" => {        ...,        link {          ...,          _type == "link" => {            "page": page->slug.current,            "post": post->slug.current          }        }      },      _type == "infoSection" => {        ...,        content[]{          ...,          markDefs[]{            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "heroSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        secondaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "heroSectionCarousel" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        secondaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "productShowcase" => {        ...      },      _type == "contactSection" => {        ...,        contactInfo {          email,          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),          address,          companyName,          vatNumber        },        formConfiguration {          submitButtonText,          successMessage        }      },      _type == "homepageTeaserSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        secondaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        },        "products": *[_type == "repasovanyMotor" && language == $locale] | order(_createdAt desc)[0...15]{          _id,          _type,          name,          "slug": slug.current,          images[],          price,          description,          brand->{            name,            logo          },          category        }      },      _type == "howItWorksSection" => {        ...,        ctaLink {          ...,          _type == "link" => {            "page": page->slug.current,            "post": post->slug.current          }        }      },      _type == "benefitsSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "richTextSection" => {        ...,        content[]{          ...,          markDefs[]{            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "categoryGrid" => {        ...,        categories[]{          ...,          "itemCount": select(            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),            0          )        }      },    },  }
 export type HomepageQueryResult = {
   _id: string
   _type: 'page'
@@ -1099,6 +1272,56 @@ export type HomepageQueryResult = {
           crop?: SanityImageCrop
           _type: 'image'
         }
+      }
+    | {
+        _key: string
+        _type: 'brandGrid'
+        heading?: string
+        subheading?: string
+        showCategories?: boolean
+        brands: Array<{
+          _id: string
+          name: string
+          slug: string
+          logo: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            _type: 'image'
+          } | null
+          isPopular: boolean | null
+          count: number
+        }>
+        counts: {
+          repasovanyMotor: number
+          novyMotor: number
+          staryMotor: number
+          turbodmychadlo: number
+          motorovaHlava: number
+        }
+      }
+    | {
+        _key: string
+        _type: 'callBand'
+        heading?: string
+        subheading?: string
+        buttonText?: string
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'callBand'
+        heading?: string
+        subheading?: string
+        buttonText?: string
       }
     | {
         _key: string
@@ -1171,6 +1394,16 @@ export type HomepageQueryResult = {
       }
     | {
         _key: string
+        _type: 'faqSection'
+        heading?: string
+        items?: Array<
+          {
+            _key: string
+          } & FaqItem
+        >
+      }
+    | {
+        _key: string
         _type: 'featureGrid'
         heading: string
         subheading?: string
@@ -1188,6 +1421,52 @@ export type HomepageQueryResult = {
             | 'wrench'
           _key: string
         }>
+      }
+    | {
+        _key: string
+        _type: 'heroInquiry'
+        badge?: string
+        heading: string
+        lead?: string
+        bullets?: Array<string>
+        ctaText?: string
+        image?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        searchHeading?: string
+        searchHelp?: string
+        vinHeading?: string
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'heroInquiry'
+        badge?: string
+        heading: string
+        lead?: string
+        bullets?: Array<string>
+        ctaText?: string
+        image?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        searchHeading?: string
+        searchHelp?: string
+        vinHeading?: string
       }
     | {
         _key: string
@@ -1385,11 +1664,86 @@ export type HomepageQueryResult = {
       }
     | {
         _key: string
+        _type: 'latestInStock'
+        heading?: string
+        subheading?: string
+        limit?: number
+        products: Array<{
+          _id: string
+          name: string
+          slug: string
+          engineCodes: Array<string> | null
+          power: string | null
+          compatibility: Array<string> | null
+          price: number
+          image: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            alt: string
+            caption?: string
+            _type: 'image'
+            _key: string
+          } | null
+        }>
+        total: number
+      }
+    | {
+        _key: string
         _type: 'productShowcase'
         heading: string
         description?: string
         layout?: 'carousel' | 'featured' | 'grid'
         maxProducts?: number
+      }
+    | {
+        _key: string
+        _type: 'refurbIncludedSection'
+        heading?: string
+        lead?: string
+        tradeInTitle?: string
+        tradeInText?: string
+        image?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          _type: 'image'
+        }
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+        fallbackImage: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'reviewsSection'
+        heading?: string
+        reviews?: Array<{
+          text: string
+          author: string
+          place?: string
+          rating?: number
+          source?: 'E-mail' | 'Facebook' | 'Firmy.cz' | 'Google'
+          _type: 'review'
+          _key: string
+        }>
       }
     | {
         _key: string
@@ -1420,12 +1774,54 @@ export type HomepageQueryResult = {
         backgroundColor?: 'blue-50' | 'gray-100' | 'gray-50' | 'red-50' | 'white'
         maxWidth?: '2xl' | '4xl' | '7xl' | 'full'
       }
+    | {
+        _key: string
+        _type: 'stepsSection'
+        heading?: string
+        lead?: string
+        steps?: Array<{
+          title: string
+          text?: string
+          _type: 'stepItem'
+          _key: string
+        }>
+      }
+    | {
+        _key: string
+        _type: 'trustStrip'
+        items?: Array<{
+          icon?: 'phone' | 'search' | 'shield' | 'star' | 'truck' | 'wrench'
+          title: string
+          subtitle?: string
+          _type: 'trustItem'
+          _key: string
+        }>
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'trustStrip'
+        items?: Array<{
+          icon?: 'phone' | 'search' | 'shield' | 'star' | 'truck' | 'wrench'
+          title: string
+          subtitle?: string
+          _type: 'trustItem'
+          _key: string
+        }>
+      }
   > | null
 } | null
 
 // Source: ../frontend/sanity/lib/queries.ts
 // Variable: getPageQuery
-// Query: *[_type == "page" && language == $locale && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    showIntroBanner,    "pageBuilder": pageBuilder[]{      ...,      _type == "callToAction" => {          link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      },      },      _type == "infoSection" => {        content[]{          ...,          markDefs[]{            ...,              _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "heroSection" => {        ...,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "heroSectionCarousel" => {        ...,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "productShowcase" => {        ...      },      _type == "contactSection" => {        ...,        contactInfo {          email,          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),          address,          companyName,          vatNumber        },        formConfiguration {          submitButtonText,          successMessage        }      },      _type == "homepageTeaserSection" => {        ...,        primaryButton {          ...,          link {              link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }          }        },        secondaryButton {          ...,          link {              link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }          }        },        "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale] | order(_createdAt desc)[0...10]{          _id,          _type,          name,          "slug": slug.current,          images[],          price,          description,          brand->{            name,            logo          },          category        }      },      _type == "howItWorksSection" => {        ...,        ctaLink {          ...,          _type == "link" => {            "page": page->slug.current,            "post": post->slug.current          }        }      },      _type == "benefitsSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "richTextSection" => {        ...,        content[]{          ...,          markDefs[]{            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "categoryGrid" => {        ...,        categories[]{          ...,          "itemCount": select(            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),            0          )        }      },    },  }
+// Query: *[_type == "page" && language == $locale && slug.current == $slug][0]{    _id,    _type,    name,    slug,    heading,    subheading,    showIntroBanner,    "pageBuilder": pageBuilder[]{      ...,        _type in ["heroInquiry", "trustStrip", "callBand"] => {      "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}  },  _type == "refurbIncludedSection" => {      "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded},    "fallbackImage": *[_type == "repasovanyMotor" && language == $locale && defined(images[0].asset)] | order(_createdAt desc)[0].images[0]  },  _type == "brandGrid" => {    "brands": *[_type == "brand" && defined(slug.current)]{      _id,      name,      "slug": slug.current,      logo,      isPopular,      "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])    }[count > 0] | order(isPopular desc, count desc, name asc)[0...9],    "counts": {      "repasovanyMotor": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)]),      "novyMotor": count(*[_type == "novyMotor" && language == $locale && defined(slug.current)]),      "staryMotor": count(*[_type == "staryMotor" && language == $locale && defined(slug.current)]),      "turbodmychadlo": count(*[_type == "turbodmychadlo" && language == $locale && defined(slug.current)]),      "motorovaHlava": count(*[_type == "motorovaHlava" && language == $locale && defined(slug.current)])    }  },  _type == "latestInStock" => {    "products": *[_type == "repasovanyMotor" && language == $locale && defined(slug.current) && inStock == true]      | order(_createdAt desc)[0...12]{      _id,      name,      "slug": slug.current,      engineCodes,      power,      compatibility,      price,      "image": images[0]    },    "total": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)])  },      _type == "callToAction" => {          link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      },      },      _type == "infoSection" => {        content[]{          ...,          markDefs[]{            ...,              _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }          }        }      },      _type == "heroSection" => {        ...,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "heroSectionCarousel" => {        ...,        primaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        },        secondaryButton {          ...,            link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }        }      },      _type == "productShowcase" => {        ...      },      _type == "contactSection" => {        ...,        contactInfo {          email,          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),          address,          companyName,          vatNumber        },        formConfiguration {          submitButtonText,          successMessage        }      },      _type == "homepageTeaserSection" => {        ...,        primaryButton {          ...,          link {              link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }          }        },        secondaryButton {          ...,          link {              link {      ...,        _type == "link" => {    "page": page->slug.current,    "post": post->slug.current  }      }          }        },        "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale] | order(_createdAt desc)[0...10]{          _id,          _type,          name,          "slug": slug.current,          images[],          price,          description,          brand->{            name,            logo          },          category        }      },      _type == "howItWorksSection" => {        ...,        ctaLink {          ...,          _type == "link" => {            "page": page->slug.current,            "post": post->slug.current          }        }      },      _type == "benefitsSection" => {        ...,        primaryButton {          ...,          link {            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "richTextSection" => {        ...,        content[]{          ...,          markDefs[]{            ...,            _type == "link" => {              "page": page->slug.current,              "post": post->slug.current            }          }        }      },      _type == "categoryGrid" => {        ...,        categories[]{          ...,          "itemCount": select(            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),            0          )        }      },    },  }
 export type GetPageQueryResult = {
   _id: string
   _type: 'page'
@@ -1474,6 +1870,56 @@ export type GetPageQueryResult = {
           crop?: SanityImageCrop
           _type: 'image'
         }
+      }
+    | {
+        _key: string
+        _type: 'brandGrid'
+        heading?: string
+        subheading?: string
+        showCategories?: boolean
+        brands: Array<{
+          _id: string
+          name: string
+          slug: string
+          logo: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            _type: 'image'
+          } | null
+          isPopular: boolean | null
+          count: number
+        }>
+        counts: {
+          repasovanyMotor: number
+          novyMotor: number
+          staryMotor: number
+          turbodmychadlo: number
+          motorovaHlava: number
+        }
+      }
+    | {
+        _key: string
+        _type: 'callBand'
+        heading?: string
+        subheading?: string
+        buttonText?: string
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'callBand'
+        heading?: string
+        subheading?: string
+        buttonText?: string
       }
     | {
         _key: string
@@ -1546,6 +1992,16 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string
+        _type: 'faqSection'
+        heading?: string
+        items?: Array<
+          {
+            _key: string
+          } & FaqItem
+        >
+      }
+    | {
+        _key: string
         _type: 'featureGrid'
         heading: string
         subheading?: string
@@ -1563,6 +2019,52 @@ export type GetPageQueryResult = {
             | 'wrench'
           _key: string
         }>
+      }
+    | {
+        _key: string
+        _type: 'heroInquiry'
+        badge?: string
+        heading: string
+        lead?: string
+        bullets?: Array<string>
+        ctaText?: string
+        image?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        searchHeading?: string
+        searchHelp?: string
+        vinHeading?: string
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'heroInquiry'
+        badge?: string
+        heading: string
+        lead?: string
+        bullets?: Array<string>
+        ctaText?: string
+        image?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: 'image'
+        }
+        searchHeading?: string
+        searchHelp?: string
+        vinHeading?: string
       }
     | {
         _key: string
@@ -1868,11 +2370,86 @@ export type GetPageQueryResult = {
       }
     | {
         _key: string
+        _type: 'latestInStock'
+        heading?: string
+        subheading?: string
+        limit?: number
+        products: Array<{
+          _id: string
+          name: string
+          slug: string
+          engineCodes: Array<string> | null
+          power: string | null
+          compatibility: Array<string> | null
+          price: number
+          image: {
+            asset?: SanityImageAssetReference
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            alt: string
+            caption?: string
+            _type: 'image'
+            _key: string
+          } | null
+        }>
+        total: number
+      }
+    | {
+        _key: string
         _type: 'productShowcase'
         heading: string
         description?: string
         layout?: 'carousel' | 'featured' | 'grid'
         maxProducts?: number
+      }
+    | {
+        _key: string
+        _type: 'refurbIncludedSection'
+        heading?: string
+        lead?: string
+        tradeInTitle?: string
+        tradeInText?: string
+        image?: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          _type: 'image'
+        }
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+        fallbackImage: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'reviewsSection'
+        heading?: string
+        reviews?: Array<{
+          text: string
+          author: string
+          place?: string
+          rating?: number
+          source?: 'E-mail' | 'Facebook' | 'Firmy.cz' | 'Google'
+          _type: 'review'
+          _key: string
+        }>
       }
     | {
         _key: string
@@ -1902,6 +2479,48 @@ export type GetPageQueryResult = {
         }> | null
         backgroundColor?: 'blue-50' | 'gray-100' | 'gray-50' | 'red-50' | 'white'
         maxWidth?: '2xl' | '4xl' | '7xl' | 'full'
+      }
+    | {
+        _key: string
+        _type: 'stepsSection'
+        heading?: string
+        lead?: string
+        steps?: Array<{
+          title: string
+          text?: string
+          _type: 'stepItem'
+          _key: string
+        }>
+      }
+    | {
+        _key: string
+        _type: 'trustStrip'
+        items?: Array<{
+          icon?: 'phone' | 'search' | 'shield' | 'star' | 'truck' | 'wrench'
+          title: string
+          subtitle?: string
+          _type: 'trustItem'
+          _key: string
+        }>
+        settings: {
+          phone: string
+          warrantyMonths: number | null
+          openingHours: string | null
+          responseTime: string | null
+          deliveryTime: string | null
+          refurbIncluded: Array<string> | null
+        } | null
+      }
+    | {
+        _key: string
+        _type: 'trustStrip'
+        items?: Array<{
+          icon?: 'phone' | 'search' | 'shield' | 'star' | 'truck' | 'wrench'
+          title: string
+          subtitle?: string
+          _type: 'trustItem'
+          _key: string
+        }>
       }
   > | null
 } | null
@@ -3240,13 +3859,179 @@ export type LatestProductsQueryResult = Array<
     }
 >
 
+// Source: ../frontend/sanity/lib/queries.ts
+// Variable: brandsWithProductsQuery
+// Query: *[_type == "brand" && defined(slug.current)]{    _id,    name,    "slug": slug.current,    logo,    isPopular,    "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])  }[count > 0] | order(isPopular desc, count desc, name asc)
+export type BrandsWithProductsQueryResult = Array<{
+  _id: string
+  name: string
+  slug: string
+  logo: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  } | null
+  isPopular: boolean | null
+  count: number
+}>
+
+// Source: ../frontend/sanity/lib/queries.ts
+// Variable: brandLandingSlugsQuery
+// Query: *[_type == "brand" && defined(slug.current)]{    "slug": slug.current,    _updatedAt,    "cs": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "cs" && defined(slug.current) && brand._ref == ^._id]),    "deAT": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "de-AT" && defined(slug.current) && brand._ref == ^._id])  }
+export type BrandLandingSlugsQueryResult = Array<{
+  slug: string
+  _updatedAt: string
+  cs: number
+  deAT: number
+}>
+
+// Source: ../frontend/sanity/lib/queries.ts
+// Variable: brandLandingQuery
+// Query: *[_type == "brand" && slug.current == $brand][0]{    _id,    name,    "slug": slug.current,    logo,    "copy": select($locale == "de-AT" => landing.deAT, landing.cs){      h1,      intro,      seoText,      faq[]{_key, question, answer}    },    "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id]      | order(inStock desc, price asc) {      _id,      _type,      name,      "slug": slug.current,      engineCodes,      power,      displacement,      compatibility,      price,      inStock,      "image": images[0]    }  }
+export type BrandLandingQueryResult = {
+  _id: string
+  name: string
+  slug: string
+  logo: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  } | null
+  copy: {
+    h1: string | null
+    intro: string | null
+    seoText: BlockContent | null
+    faq: Array<{
+      _key: string
+      question: string
+      answer: string
+    }> | null
+  } | null
+  products: Array<
+    | {
+        _id: string
+        _type: 'motorovaHlava'
+        name: string
+        slug: string
+        engineCodes: Array<string> | null
+        power: null
+        displacement: null
+        compatibility: Array<string> | null
+        price: number
+        inStock: boolean | null
+        image: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+    | {
+        _id: string
+        _type: 'novyMotor'
+        name: string
+        slug: string
+        engineCodes: Array<string> | null
+        power: string | null
+        displacement: string | null
+        compatibility: Array<string> | null
+        price: number
+        inStock: boolean | null
+        image: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+    | {
+        _id: string
+        _type: 'repasovanyMotor'
+        name: string
+        slug: string
+        engineCodes: Array<string> | null
+        power: string | null
+        displacement: string | null
+        compatibility: Array<string> | null
+        price: number
+        inStock: boolean | null
+        image: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+    | {
+        _id: string
+        _type: 'staryMotor'
+        name: string
+        slug: string
+        engineCodes: Array<string> | null
+        power: string | null
+        displacement: string | null
+        compatibility: Array<string> | null
+        price: number
+        inStock: boolean | null
+        image: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+    | {
+        _id: string
+        _type: 'turbodmychadlo'
+        name: string
+        slug: string
+        engineCodes: Array<string> | null
+        power: string | null
+        displacement: string | null
+        compatibility: Array<string> | null
+        price: number
+        inStock: boolean | null
+        image: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt: string
+          caption?: string
+          _type: 'image'
+          _key: string
+        } | null
+      }
+  >
+} | null
+
 // Query TypeMap
 import '@sanity/client'
 declare module '@sanity/client' {
   interface SanityQueries {
-    '*[_type == "settings" && language == $locale][0]{title, phone, dic, description, ogImage}': SettingsQueryResult
-    '\n  *[_type == "page" && language == $locale && slug.current == "/"][0]{\n    _id,\n    _type,\n    name,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        link {\n          ...,\n          _type == "link" => {\n            "page": page->slug.current,\n            "post": post->slug.current\n          }\n        }\n      },\n      _type == "infoSection" => {\n        ...,\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "heroSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "heroSectionCarousel" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "productShowcase" => {\n        ...\n      },\n      _type == "contactSection" => {\n        ...,\n        contactInfo {\n          email,\n          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),\n          address,\n          companyName,\n          vatNumber\n        },\n        formConfiguration {\n          submitButtonText,\n          successMessage\n        }\n      },\n      _type == "homepageTeaserSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        "products": *[_type == "repasovanyMotor" && language == $locale] | order(_createdAt desc)[0...15]{\n          _id,\n          _type,\n          name,\n          "slug": slug.current,\n          images[],\n          price,\n          description,\n          brand->{\n            name,\n            logo\n          },\n          category\n        }\n      },\n      _type == "howItWorksSection" => {\n        ...,\n        ctaLink {\n          ...,\n          _type == "link" => {\n            "page": page->slug.current,\n            "post": post->slug.current\n          }\n        }\n      },\n      _type == "benefitsSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "richTextSection" => {\n        ...,\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "categoryGrid" => {\n        ...,\n        categories[]{\n          ...,\n          "itemCount": select(\n            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),\n            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),\n            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),\n            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),\n            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),\n            0\n          )\n        }\n      },\n    },\n  }\n': HomepageQueryResult
-    '\n  *[_type == "page" && language == $locale && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    showIntroBanner,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n,\n      },\n      _type == "infoSection" => {\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n          }\n        }\n      },\n      _type == "heroSection" => {\n        ...,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "heroSectionCarousel" => {\n        ...,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "productShowcase" => {\n        ...\n      },\n      _type == "contactSection" => {\n        ...,\n        contactInfo {\n          email,\n          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),\n          address,\n          companyName,\n          vatNumber\n        },\n        formConfiguration {\n          submitButtonText,\n          successMessage\n        }\n      },\n      _type == "homepageTeaserSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n          }\n        },\n        "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale] | order(_createdAt desc)[0...10]{\n          _id,\n          _type,\n          name,\n          "slug": slug.current,\n          images[],\n          price,\n          description,\n          brand->{\n            name,\n            logo\n          },\n          category\n        }\n      },\n      _type == "howItWorksSection" => {\n        ...,\n        ctaLink {\n          ...,\n          _type == "link" => {\n            "page": page->slug.current,\n            "post": post->slug.current\n          }\n        }\n      },\n      _type == "benefitsSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "richTextSection" => {\n        ...,\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "categoryGrid" => {\n        ...,\n        categories[]{\n          ...,\n          "itemCount": select(\n            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),\n            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),\n            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),\n            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),\n            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),\n            0\n          )\n        }\n      },\n    },\n  }\n': GetPageQueryResult
+    '*[_type == "settings" && language == $locale][0]{title, phone, dic, description, ogImage, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}': SettingsQueryResult
+    '\n  *[_type == "page" && language == $locale && slug.current == "/"][0]{\n    _id,\n    _type,\n    name,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      \n  _type in ["heroInquiry", "trustStrip", "callBand"] => {\n    \n  "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}\n\n  },\n  _type == "refurbIncludedSection" => {\n    \n  "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}\n,\n    "fallbackImage": *[_type == "repasovanyMotor" && language == $locale && defined(images[0].asset)] | order(_createdAt desc)[0].images[0]\n  },\n  _type == "brandGrid" => {\n    "brands": *[_type == "brand" && defined(slug.current)]{\n      _id,\n      name,\n      "slug": slug.current,\n      logo,\n      isPopular,\n      "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])\n    }[count > 0] | order(isPopular desc, count desc, name asc)[0...9],\n    "counts": {\n      "repasovanyMotor": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)]),\n      "novyMotor": count(*[_type == "novyMotor" && language == $locale && defined(slug.current)]),\n      "staryMotor": count(*[_type == "staryMotor" && language == $locale && defined(slug.current)]),\n      "turbodmychadlo": count(*[_type == "turbodmychadlo" && language == $locale && defined(slug.current)]),\n      "motorovaHlava": count(*[_type == "motorovaHlava" && language == $locale && defined(slug.current)])\n    }\n  },\n  _type == "latestInStock" => {\n    "products": *[_type == "repasovanyMotor" && language == $locale && defined(slug.current) && inStock == true]\n      | order(_createdAt desc)[0...12]{\n      _id,\n      name,\n      "slug": slug.current,\n      engineCodes,\n      power,\n      compatibility,\n      price,\n      "image": images[0]\n    },\n    "total": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)])\n  },\n\n      _type == "callToAction" => {\n        ...,\n        link {\n          ...,\n          _type == "link" => {\n            "page": page->slug.current,\n            "post": post->slug.current\n          }\n        }\n      },\n      _type == "infoSection" => {\n        ...,\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "heroSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "heroSectionCarousel" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "productShowcase" => {\n        ...\n      },\n      _type == "contactSection" => {\n        ...,\n        contactInfo {\n          email,\n          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),\n          address,\n          companyName,\n          vatNumber\n        },\n        formConfiguration {\n          submitButtonText,\n          successMessage\n        }\n      },\n      _type == "homepageTeaserSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        },\n        "products": *[_type == "repasovanyMotor" && language == $locale] | order(_createdAt desc)[0...15]{\n          _id,\n          _type,\n          name,\n          "slug": slug.current,\n          images[],\n          price,\n          description,\n          brand->{\n            name,\n            logo\n          },\n          category\n        }\n      },\n      _type == "howItWorksSection" => {\n        ...,\n        ctaLink {\n          ...,\n          _type == "link" => {\n            "page": page->slug.current,\n            "post": post->slug.current\n          }\n        }\n      },\n      _type == "benefitsSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "richTextSection" => {\n        ...,\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "categoryGrid" => {\n        ...,\n        categories[]{\n          ...,\n          "itemCount": select(\n            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),\n            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),\n            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),\n            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),\n            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),\n            0\n          )\n        }\n      },\n    },\n  }\n': HomepageQueryResult
+    '\n  *[_type == "page" && language == $locale && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    showIntroBanner,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      \n  _type in ["heroInquiry", "trustStrip", "callBand"] => {\n    \n  "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}\n\n  },\n  _type == "refurbIncludedSection" => {\n    \n  "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}\n,\n    "fallbackImage": *[_type == "repasovanyMotor" && language == $locale && defined(images[0].asset)] | order(_createdAt desc)[0].images[0]\n  },\n  _type == "brandGrid" => {\n    "brands": *[_type == "brand" && defined(slug.current)]{\n      _id,\n      name,\n      "slug": slug.current,\n      logo,\n      isPopular,\n      "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])\n    }[count > 0] | order(isPopular desc, count desc, name asc)[0...9],\n    "counts": {\n      "repasovanyMotor": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)]),\n      "novyMotor": count(*[_type == "novyMotor" && language == $locale && defined(slug.current)]),\n      "staryMotor": count(*[_type == "staryMotor" && language == $locale && defined(slug.current)]),\n      "turbodmychadlo": count(*[_type == "turbodmychadlo" && language == $locale && defined(slug.current)]),\n      "motorovaHlava": count(*[_type == "motorovaHlava" && language == $locale && defined(slug.current)])\n    }\n  },\n  _type == "latestInStock" => {\n    "products": *[_type == "repasovanyMotor" && language == $locale && defined(slug.current) && inStock == true]\n      | order(_createdAt desc)[0...12]{\n      _id,\n      name,\n      "slug": slug.current,\n      engineCodes,\n      power,\n      compatibility,\n      price,\n      "image": images[0]\n    },\n    "total": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)])\n  },\n\n      _type == "callToAction" => {\n        \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n,\n      },\n      _type == "infoSection" => {\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n          }\n        }\n      },\n      _type == "heroSection" => {\n        ...,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "heroSectionCarousel" => {\n        ...,\n        primaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        },\n        secondaryButton {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "productShowcase" => {\n        ...\n      },\n      _type == "contactSection" => {\n        ...,\n        contactInfo {\n          email,\n          "phone": coalesce(*[_type == "settings" && language == $locale][0].phone, phone),\n          address,\n          companyName,\n          vatNumber\n        },\n        formConfiguration {\n          submitButtonText,\n          successMessage\n        }\n      },\n      _type == "homepageTeaserSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n          }\n        },\n        secondaryButton {\n          ...,\n          link {\n            \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n          }\n        },\n        "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale] | order(_createdAt desc)[0...10]{\n          _id,\n          _type,\n          name,\n          "slug": slug.current,\n          images[],\n          price,\n          description,\n          brand->{\n            name,\n            logo\n          },\n          category\n        }\n      },\n      _type == "howItWorksSection" => {\n        ...,\n        ctaLink {\n          ...,\n          _type == "link" => {\n            "page": page->slug.current,\n            "post": post->slug.current\n          }\n        }\n      },\n      _type == "benefitsSection" => {\n        ...,\n        primaryButton {\n          ...,\n          link {\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "richTextSection" => {\n        ...,\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            _type == "link" => {\n              "page": page->slug.current,\n              "post": post->slug.current\n            }\n          }\n        }\n      },\n      _type == "categoryGrid" => {\n        ...,\n        categories[]{\n          ...,\n          "itemCount": select(\n            slug == "repasovane-motory" => count(*[_type == "repasovanyMotor" && language == $locale]),\n            slug == "stare-motory" => count(*[_type == "staryMotor" && language == $locale]),\n            slug == "motorove-hlavy" => count(*[_type == "motorovaHlava" && language == $locale]),\n            slug == "nove-motory" => count(*[_type == "novyMotor" && language == $locale]),\n            slug == "turbodmychadla" => count(*[_type == "turbodmychadlo" && language == $locale]),\n            0\n          )\n        }\n      },\n    },\n  }\n': GetPageQueryResult
     '\n  *[(_type == "page" || _type == "post") && language == "cs" && defined(slug.current)] | order(_type asc) {\n    "slug": slug.current,\n    _type,\n    _updatedAt,\n    "language": language,\n    "alt": *[_type == "translation.metadata" && references(^._id)][0].translations[_key != "cs"][0].value->{"slug": slug.current, "language": language}\n  }\n': SitemapDataResult
     '\n  *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "cs" && defined(slug.current)] {\n    "slug": slug.current,\n    _type,\n    _updatedAt,\n    "language": language,\n    "alt": *[_type == "translation.metadata" && references(^._id)][0].translations[_key != "cs"][0].value->{"slug": slug.current, "language": language}\n  }\n': SitemapProductsDataResult
     '\n  *[_type == "post" && language == $locale && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{firstName, lastName, picture},\n\n  }\n': AllPostsQueryResult
@@ -3274,5 +4059,8 @@ declare module '@sanity/client' {
     '\n  *[_type == "turbodmychadlo" && defined(slug.current)]\n  {"slug": slug.current, "language": language}\n': TurbodmychadlaPagesSlugsResult
     '\n  *[_type == $type && language == $locale && _id != $skip && defined(slug.current)]\n    | order(_createdAt desc) [0...4] {\n    _id,\n    _type,\n    name,\n    "slug": slug.current,\n    images[],\n    price,\n    description,\n    brand->{\n      name,\n      logo\n    },\n    category\n  }\n': RelatedProductsQueryResult
     '\n  *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale] | order(_createdAt desc)[0...15]{\n    _id,\n    _type,\n    name,\n    "slug": slug.current,\n    images[],\n    price,\n    description,\n    brand->{\n      name,\n      logo\n    },\n    category\n  }\n': LatestProductsQueryResult
+    '\n  *[_type == "brand" && defined(slug.current)]{\n    _id,\n    name,\n    "slug": slug.current,\n    logo,\n    isPopular,\n    "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])\n  }[count > 0] | order(isPopular desc, count desc, name asc)\n': BrandsWithProductsQueryResult
+    '\n  *[_type == "brand" && defined(slug.current)]{\n    "slug": slug.current,\n    _updatedAt,\n    "cs": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "cs" && defined(slug.current) && brand._ref == ^._id]),\n    "deAT": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "de-AT" && defined(slug.current) && brand._ref == ^._id])\n  }\n': BrandLandingSlugsQueryResult
+    '\n  *[_type == "brand" && slug.current == $brand][0]{\n    _id,\n    name,\n    "slug": slug.current,\n    logo,\n    "copy": select($locale == "de-AT" => landing.deAT, landing.cs){\n      h1,\n      intro,\n      seoText,\n      faq[]{_key, question, answer}\n    },\n    "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id]\n      | order(inStock desc, price asc) {\n      _id,\n      _type,\n      name,\n      "slug": slug.current,\n      engineCodes,\n      power,\n      displacement,\n      compatibility,\n      price,\n      inStock,\n      "image": images[0]\n    }\n  }\n': BrandLandingQueryResult
   }
 }

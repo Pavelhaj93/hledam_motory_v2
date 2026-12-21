@@ -185,7 +185,54 @@ const turbodmychadloFields = /* groq */ `
   warrantyPeriod
 `
 
-export const settingsQuery = defineQuery(`*[_type == "settings" && language == $locale][0]{title, phone, dic, description, ogImage}`)
+// 2026-12 redesign blocks. Block components also render inside the client <PageBuilder>, so every
+// piece of data they need (settings, brands, products) is projected here instead of fetched.
+const siteSettingsFields = /* groq */ `
+  "settings": *[_type == "settings" && language == $locale][0]{phone, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}
+`
+
+const redesignBlocks = /* groq */ `
+  _type in ["heroInquiry", "trustStrip", "callBand"] => {
+    ${siteSettingsFields}
+  },
+  _type == "refurbIncludedSection" => {
+    ${siteSettingsFields},
+    "fallbackImage": *[_type == "repasovanyMotor" && language == $locale && defined(images[0].asset)] | order(_createdAt desc)[0].images[0]
+  },
+  _type == "brandGrid" => {
+    "brands": *[_type == "brand" && defined(slug.current)]{
+      _id,
+      name,
+      "slug": slug.current,
+      logo,
+      isPopular,
+      "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])
+    }[count > 0] | order(isPopular desc, count desc, name asc)[0...9],
+    "counts": {
+      "repasovanyMotor": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)]),
+      "novyMotor": count(*[_type == "novyMotor" && language == $locale && defined(slug.current)]),
+      "staryMotor": count(*[_type == "staryMotor" && language == $locale && defined(slug.current)]),
+      "turbodmychadlo": count(*[_type == "turbodmychadlo" && language == $locale && defined(slug.current)]),
+      "motorovaHlava": count(*[_type == "motorovaHlava" && language == $locale && defined(slug.current)])
+    }
+  },
+  _type == "latestInStock" => {
+    "products": *[_type == "repasovanyMotor" && language == $locale && defined(slug.current) && inStock == true]
+      | order(_createdAt desc)[0...12]{
+      _id,
+      name,
+      "slug": slug.current,
+      engineCodes,
+      power,
+      compatibility,
+      price,
+      "image": images[0]
+    },
+    "total": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)])
+  },
+`
+
+export const settingsQuery = defineQuery(`*[_type == "settings" && language == $locale][0]{title, phone, dic, description, ogImage, warrantyMonths, openingHours, responseTime, deliveryTime, refurbIncluded}`)
 
 export const homepageQuery = defineQuery(`
   *[_type == "page" && language == $locale && slug.current == "/"][0]{
@@ -194,6 +241,7 @@ export const homepageQuery = defineQuery(`
     name,
     "pageBuilder": pageBuilder[]{
       ...,
+      ${redesignBlocks}
       _type == "callToAction" => {
         ...,
         link {
@@ -407,6 +455,7 @@ export const getPageQuery = defineQuery(`
     showIntroBanner,
     "pageBuilder": pageBuilder[]{
       ...,
+      ${redesignBlocks}
       _type == "callToAction" => {
         ${linkFields},
       },
@@ -768,5 +817,61 @@ export const latestProductsQuery = defineQuery(`
       logo
     },
     category
+  }
+`)
+
+// ---------------------------------------------------------------------------
+// 2026-12 redesign: homepage blocks + brand landing pages
+// ---------------------------------------------------------------------------
+
+/** Brands that have at least one product in the locale, popular first. */
+export const brandsWithProductsQuery = defineQuery(`
+  *[_type == "brand" && defined(slug.current)]{
+    _id,
+    name,
+    "slug": slug.current,
+    logo,
+    isPopular,
+    "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])
+  }[count > 0] | order(isPopular desc, count desc, name asc)
+`)
+
+/** Brand slugs with product counts per locale (static params + sitemap). */
+export const brandLandingSlugsQuery = defineQuery(`
+  *[_type == "brand" && defined(slug.current)]{
+    "slug": slug.current,
+    _updatedAt,
+    "cs": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "cs" && defined(slug.current) && brand._ref == ^._id]),
+    "deAT": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == "de-AT" && defined(slug.current) && brand._ref == ^._id])
+  }
+`)
+
+/** One brand landing page: brand, its per-locale copy and all its products in the locale. */
+export const brandLandingQuery = defineQuery(`
+  *[_type == "brand" && slug.current == $brand][0]{
+    _id,
+    name,
+    "slug": slug.current,
+    logo,
+    "copy": select($locale == "de-AT" => landing.deAT, landing.cs){
+      h1,
+      intro,
+      seoText,
+      faq[]{_key, question, answer}
+    },
+    "products": *[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id]
+      | order(inStock desc, price asc) {
+      _id,
+      _type,
+      name,
+      "slug": slug.current,
+      engineCodes,
+      power,
+      displacement,
+      compatibility,
+      price,
+      inStock,
+      "image": images[0]
+    }
   }
 `)

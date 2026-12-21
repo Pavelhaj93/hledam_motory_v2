@@ -56,6 +56,16 @@ export const page = defineType({
       title: 'Page builder',
       type: 'array',
       of: [
+        // 2026-12 redesign blocks (homepage)
+        {type: 'heroInquiry'},
+        {type: 'trustStrip'},
+        {type: 'brandGrid'},
+        {type: 'latestInStock'},
+        {type: 'stepsSection'},
+        {type: 'refurbIncludedSection'},
+        {type: 'reviewsSection'},
+        {type: 'faqSection'},
+        {type: 'callBand'},
         {type: 'callToAction'},
         {type: 'infoSection'},
         {type: 'heroSection'},
@@ -81,6 +91,8 @@ export const page = defineType({
                 // Check if SVG exists first, then fallback to WebP
                 const svgPath = `/static/page-builder-thumbnails/${schemaTypeName}.svg`
                 const webpPath = `/static/page-builder-thumbnails/${schemaTypeName}.webp`
+                // Only these two have a WebP thumbnail; newer blocks have none (default tile).
+                const hasWebp = schemaTypeName === 'callToAction' || schemaTypeName === 'infoSection'
 
                 // For heroSection, heroSectionCarousel, productShowcase, richTextSection, howItWorksSection, homepageTeaserSection, benefitsSection, categoryGrid, featureGrid, and ctaBanner, use SVG, others use WebP
                 if (
@@ -97,7 +109,7 @@ export const page = defineType({
                 ) {
                   return svgPath
                 }
-                return webpPath
+                return hasWebp ? webpPath : undefined
               },
             },
           ],

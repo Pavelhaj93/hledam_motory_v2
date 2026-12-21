@@ -3,9 +3,10 @@ import {headers} from 'next/headers'
 
 export const revalidate = 3600
 import {sanityFetch} from '@/sanity/lib/live'
-import {sitemapData, sitemapProductsData} from '@/sanity/lib/queries'
+import {brandLandingSlugsQuery, sitemapData, sitemapProductsData} from '@/sanity/lib/queries'
 import {
   absoluteUrl,
+  brandLandingPath,
   categoryPathByType,
   homePath,
   localeForHost,
@@ -38,9 +39,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const hostLocale = localeForHost(h.get('x-forwarded-host') ?? h.get('host'))
   const include = (locale: Locale) => hostLocale === null || hostLocale === locale
 
-  const [allPostsAndPages, allProducts] = await Promise.all([
+  const [allPostsAndPages, allProducts, brandPages] = await Promise.all([
     sanityFetch({query: sitemapData}),
     sanityFetch({query: sitemapProductsData}),
+    sanityFetch({query: brandLandingSlugsQuery}),
   ])
 
   const result: MetadataRoute.Sitemap = []
@@ -74,6 +76,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
       changeFrequency: 'weekly',
     })
+  }
+
+  // Brand landing pages (only for locales where the brand has products)
+  for (const b of brandPages?.data ?? []) {
+    pushPair(
+      b.cs > 0 ? absoluteUrl('cs', brandLandingPath('cs', b.slug)) : undefined,
+      b.deAT > 0 ? absoluteUrl('de-AT', brandLandingPath('de-AT', b.slug)) : undefined,
+      {lastModified: b._updatedAt || new Date(), priority: 0.8, changeFrequency: 'weekly'},
+    )
   }
 
   // Product detail pages — iterate cs docs, derive de-AT from the linked translation
