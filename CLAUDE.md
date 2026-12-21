@@ -36,6 +36,20 @@ npm workspaces monorepo:
 - Test the domain mode locally: `NEXT_PUBLIC_I18N_DOMAINS=true` build + `next start`, then
   `curl -H "Host: motorfinden.at" localhost:3000/...`.
 
+## Caching
+
+- Pages are prerendered (`generateStaticParams` on the layout, details, CMS pages and brand pages)
+  and served from the Vercel cache (`x-nextjs-prerender: 1`, `x-vercel-cache: HIT`).
+- `sanityFetch` from `defineLive` caches data with `revalidate: false` in production and tags every
+  fetch with `sanity`. The Vercel data cache survives redeploys.
+- `<SanityLive />` revalidates only while a visitor has the site open; it does not catch up on
+  changes made while nobody was on the site.
+- `/api/revalidate` covers that gap: a Sanity GROQ webhook (sanity.io/manage → API → Webhooks,
+  published documents only) calls it on create/update/delete and it runs `revalidateTag('sanity')`
+  for both domains. Signed with `SANITY_REVALIDATE_SECRET` (Vercel env + webhook secret).
+- Stuck content as a last resort: `npx vercel@latest cache invalidate --tag _N_T_/layout --project
+  hledam-motory-v2-frontend --scope pavelhaj93s-projects` (purges every page, verified 2026-12-21).
+
 ## Rules
 
 - **Always** run `npm run typegen --workspace=frontend` after changing Sanity schemas or GROQ
