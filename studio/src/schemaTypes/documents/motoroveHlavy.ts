@@ -197,7 +197,7 @@ export const motoroveHlavy = defineType({
       name: 'warrantyPeriod',
       title: 'Záruční doba',
       type: 'string',
-      description: 'Např. 12 měsíců, 24 měsíců',
+      description: 'Např. 6 měsíců. Když pole necháte prázdné, použije se záruka z Nastavení webu.',
     }),
     defineField({
       name: 'inStock',
