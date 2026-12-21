@@ -192,7 +192,7 @@ const siteSettingsFields = /* groq */ `
 `
 
 const redesignBlocks = /* groq */ `
-  _type in ["heroInquiry", "trustStrip", "callBand"] => {
+  _type in ["heroInquiry", "trustStrip", "callBand", "stepsSection", "faqSection"] => {
     ${siteSettingsFields}
   },
   _type == "refurbIncludedSection" => {
@@ -207,7 +207,7 @@ const redesignBlocks = /* groq */ `
       logo,
       isPopular,
       "count": count(*[_type in ["repasovanyMotor", "novyMotor", "staryMotor", "motorovaHlava", "turbodmychadlo"] && language == $locale && defined(slug.current) && brand._ref == ^._id])
-    }[count > 0] | order(isPopular desc, count desc, name asc)[0...9],
+    }[count > 0] | order(count desc, isPopular desc, name asc)[0...9],
     "counts": {
       "repasovanyMotor": count(*[_type == "repasovanyMotor" && language == $locale && defined(slug.current)]),
       "novyMotor": count(*[_type == "novyMotor" && language == $locale && defined(slug.current)]),

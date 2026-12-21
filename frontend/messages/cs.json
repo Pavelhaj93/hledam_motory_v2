@@ -190,9 +190,9 @@
     "catalog": "Procházet katalog"
   },
   "Seo": {
-    "homeTitle": "Repasované motory se zárukou 12 měsíců | {brand}",
-    "homeDescription": "Repasované i nové motory, turbodmychadla a motorové hlavy pro osobní a dodávková auta. Záruka 12 měsíců bez omezení km, výměnný systém, doprava po celé ČR.",
-    "pageDescription": "{heading} – {brand}: repasované a nové motory, turbodmychadla a motorové hlavy se zárukou 12 měsíců.",
+    "homeTitle": "Repasované motory se zárukou {months} měsíců | {brand}",
+    "homeDescription": "Repasované i nové motory, turbodmychadla a motorové hlavy pro osobní a dodávková auta. Záruka {months} měsíců bez omezení km, ověření podle VIN zdarma, doprava po celé ČR.",
+    "pageDescription": "{heading} – {brand}: repasované a nové motory, turbodmychadla a motorové hlavy se zárukou {months} měsíců.",
     "productPrice": "za {price}",
     "productWarranty": "záruka {warranty}",
     "productInStock": "skladem",

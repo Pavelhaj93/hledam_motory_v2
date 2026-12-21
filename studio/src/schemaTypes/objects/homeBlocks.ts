@@ -214,7 +214,13 @@ export const stepsSection = defineType({
           name: 'stepItem',
           fields: [
             defineField({name: 'title', title: 'Nadpis kroku', type: 'string', validation: (Rule) => Rule.required()}),
-            defineField({name: 'text', title: 'Popis kroku', type: 'text', rows: 3}),
+            defineField({
+              name: 'text',
+              title: 'Popis kroku',
+              description: 'Lze použít {zaruka}, {dodani} a {hodiny} z Nastavení webu.',
+              type: 'text',
+              rows: 3,
+            }),
           ],
           preview: {select: {title: 'title', subtitle: 'text'}},
         }),
@@ -337,7 +343,14 @@ export const faqItem = defineType({
   icon: CommentIcon,
   fields: [
     defineField({name: 'question', title: 'Otázka', type: 'string', validation: (Rule) => Rule.required()}),
-    defineField({name: 'answer', title: 'Odpověď', type: 'text', rows: 4, validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'answer',
+      title: 'Odpověď',
+      description: 'Lze použít {zaruka} (měsíce záruky), {dodani} (dodací lhůta) a {hodiny} (provozní doba) z Nastavení webu.',
+      type: 'text',
+      rows: 4,
+      validation: (Rule) => Rule.required(),
+    }),
   ],
   preview: {select: {title: 'question', subtitle: 'answer'}},
 })

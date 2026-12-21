@@ -22,6 +22,6 @@ export function fillSettings(
     .replaceAll('{zaruka}', String(values.warrantyMonths ?? DEFAULT_WARRANTY_MONTHS))
     .replaceAll('{dodani}', values.deliveryTime ?? '')
     .replaceAll('{hodiny}', values.openingHours ?? '')
-    .replace(/\s{2,}/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
     .trim()
 }

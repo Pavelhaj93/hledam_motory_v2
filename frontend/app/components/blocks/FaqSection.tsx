@@ -1,6 +1,7 @@
 import {useLocale} from 'next-intl'
 import {Plus} from 'lucide-react'
 import {faqJsonLd} from '@/app/lib/jsonld'
+import {fillSettings} from '@/app/lib/siteDefaults'
 import type {Locale} from '@/app/lib/i18n'
 import type {FaqBlock} from './types'
 
@@ -29,7 +30,10 @@ export function FaqList({items, tone = 'card'}: {items: Item[]; tone?: 'card' | 
 
 export default function FaqSection({block}: {block: FaqBlock}) {
   const locale = useLocale() as Locale
-  const items = (block.items ?? []).filter((i) => i.question && i.answer)
+  const fill = (text?: string | null) => fillSettings(text, block.settings ?? {})
+  const items = (block.items ?? [])
+    .filter((i) => i.question && i.answer)
+    .map((i) => ({...i, question: fill(i.question), answer: fill(i.answer)}))
   if (!items.length) return null
   const schema = faqJsonLd(items, locale)
 

@@ -5,6 +5,7 @@ import {homepageQuery, settingsQuery} from '@/sanity/lib/queries'
 import {sanityFetch} from '@/sanity/lib/live'
 import {organizationJsonLd} from '@/app/lib/jsonld'
 import {absoluteUrl, brandName, homePath, ogLocale, type Locale} from '@/app/lib/i18n'
+import {DEFAULT_WARRANTY_MONTHS} from '@/app/lib/siteDefaults'
 
 type Props = {params: Promise<{locale: Locale}>}
 
@@ -12,8 +13,10 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {locale} = await params
   const t = await getTranslations({locale, namespace: 'Seo'})
   // `homepage.name` is the internal document name ("Homepage"/"Startseite"), not SEO copy.
-  const title = t('homeTitle', {brand: brandName[locale]})
-  const description = t('homeDescription')
+  const {data: settings} = await sanityFetch({query: settingsQuery, params: {locale}, stega: false})
+  const months = settings?.warrantyMonths ?? DEFAULT_WARRANTY_MONTHS
+  const title = t('homeTitle', {brand: brandName[locale], months})
+  const description = t('homeDescription', {months})
 
   return {
     title: {absolute: title},

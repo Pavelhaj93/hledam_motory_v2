@@ -17,7 +17,7 @@ import QuickInquiryForm from '@/app/components/QuickInquiryForm'
 import {FaqList} from '@/app/components/blocks/FaqSection'
 import {faqJsonLd} from '@/app/lib/jsonld'
 import {absoluteUrl, brandLandingPath, homePath, ogLocale, type Locale} from '@/app/lib/i18n'
-import {DEFAULT_PHONE, DEFAULT_WARRANTY_MONTHS, INQUIRY_ANCHOR} from '@/app/lib/siteDefaults'
+import {DEFAULT_PHONE, DEFAULT_WARRANTY_MONTHS, INQUIRY_ANCHOR, fillSettings} from '@/app/lib/siteDefaults'
 
 type Props = {params: Promise<{locale: Locale; brand: string}>}
 
@@ -98,7 +98,10 @@ export default async function BrandLandingPage({params}: Props) {
   const inStock = products.filter((p) => p.inStock).length
   const prices = products.map((p) => p.price).filter((p): p is number => Boolean(p))
   const minPrice = prices.length ? Math.min(...prices) : null
-  const faq = (data.copy?.faq ?? []).filter((f) => f.question && f.answer)
+  const fill = (text?: string | null) => fillSettings(text, settings ?? {})
+  const faq = (data.copy?.faq ?? [])
+    .filter((f) => f.question && f.answer)
+    .map((f) => ({...f, question: fill(f.question), answer: fill(f.answer)}))
   const faqSchema = faqJsonLd(faq, locale)
   const otherBrands = allBrands.filter((b) => b.slug !== data.slug)
   const breadcrumbSchema = {

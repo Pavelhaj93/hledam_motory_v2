@@ -3,11 +3,12 @@ import {getTranslations, setRequestLocale} from 'next-intl/server'
 import PageBuilderPage from '@/app/components/PageBuilder'
 import CategoryHero from '@/app/components/CategoryHero'
 import {sanityFetch} from '@/sanity/lib/live'
-import {getPageQuery, pagesSlugs} from '@/sanity/lib/queries'
+import {getPageQuery, pagesSlugs, settingsQuery} from '@/sanity/lib/queries'
 import {GetPageQueryResult} from '@/sanity.types'
 import {notFound} from 'next/navigation'
 import {brandName, localePrefix, type Locale} from '@/app/lib/i18n'
 import {clampDescription} from '@/app/lib/seo'
+import {DEFAULT_WARRANTY_MONTHS} from '@/app/lib/siteDefaults'
 
 type Props = {
   params: Promise<{locale: Locale; slug: string}>
@@ -30,11 +31,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const {locale, slug} = await props.params
-  const {data: page} = await sanityFetch({
-    query: getPageQuery,
-    params: {locale, slug},
-    stega: false,
-  })
+  const [{data: page}, {data: settings}] = await Promise.all([
+    sanityFetch({query: getPageQuery, params: {locale, slug}, stega: false}),
+    sanityFetch({query: settingsQuery, params: {locale}, stega: false}),
+  ])
+  const months = settings?.warrantyMonths ?? DEFAULT_WARRANTY_MONTHS
 
   const base = localePrefix[locale]
   const t = await getTranslations({locale, namespace: 'Seo'})
@@ -45,7 +46,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const description =
     subheading.length >= 50
       ? clampDescription(subheading)
-      : t('pageDescription', {heading, brand: brandName[locale]})
+      : t('pageDescription', {heading, brand: brandName[locale], months})
 
   return {
     title: heading,

@@ -190,9 +190,9 @@
     "catalog": "Katalog durchsuchen"
   },
   "Seo": {
-    "homeTitle": "Generalüberholte Motoren mit 12 Monaten Garantie | {brand}",
-    "homeDescription": "Generalüberholte und neue Motoren, Turbolader und Zylinderköpfe für Pkw und Transporter. 12 Monate Garantie ohne Kilometerbegrenzung, Austauschsystem.",
-    "pageDescription": "{heading} – {brand}: generalüberholte und neue Motoren, Turbolader und Zylinderköpfe mit 12 Monaten Garantie.",
+    "homeTitle": "Generalüberholte Motoren mit {months} Monaten Garantie | {brand}",
+    "homeDescription": "Generalüberholte und neue Motoren, Turbolader und Zylinderköpfe für Pkw und Transporter. {months} Monate Garantie ohne Kilometerbegrenzung, kostenlose Passform-Prüfung per FIN.",
+    "pageDescription": "{heading} – {brand}: generalüberholte und neue Motoren, Turbolader und Zylinderköpfe mit {months} Monaten Garantie.",
     "productPrice": "für {price}",
     "productWarranty": "Garantie {warranty}",
     "productInStock": "auf Lager",

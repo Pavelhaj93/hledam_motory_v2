@@ -42,9 +42,9 @@ export type RefurbIncludedBlock = Keyed<RefurbIncludedSection> & {
   settings?: BlockSettings
   fallbackImage?: SanityImage
 }
-export type StepsBlock = Keyed<StepsSection>
+export type StepsBlock = Keyed<StepsSection> & {settings?: BlockSettings}
 export type ReviewsBlock = Keyed<ReviewsSection>
-export type FaqBlock = Keyed<FaqSection>
+export type FaqBlock = Keyed<FaqSection> & {settings?: BlockSettings}
 
 export type BrandGridBlock = Keyed<BrandGrid> & {
   brands?: Array<{_id: string; name: string; slug: string; logo: SanityImage; count: number}> | null
