@@ -48,6 +48,24 @@ npm workspaces monorepo:
 - Before opening a PR: `npm run lint`, `npm run type-check`, and
   `npm run build --workspace=frontend` must all pass.
 
+## Design system
+
+Source of truth is `frontend/app/globals.css` (Tailwind v4 `@theme`). `tailwind.config.ts` is
+not loaded (no `@config`), so ignore its palette.
+
+- **Brand red:** stock Tailwind red scale. `red-600` (#e7000b) is used for links, prices, the
+  header border and badges; `red-700`/`red-800` for gradient heroes and CTA banners;
+  `red-50`/`red-100` for tinted boxes. Primary button = `--primary` rgb(237,4,0).
+- **Grays:** custom scale in `@theme`. Page background `gray-50` #f6f6f8, footer `gray-800`
+  #252837, body text `gray-600` #515870, headings `gray-900` #1b1d27.
+- **Type:** Inter only (400–800). Radius base 10px: buttons/inputs `rounded-md`, cards
+  `rounded-xl`, CTA banners `rounded-2xl`, pills `rounded-full`.
+- **Logos:** `frontend/public/images/logo.png` (cs), `logo-motorfinden.png` (de-AT).
+- **Content facts:** operator is **Neuro s.r.o.**, DIČ CZ19679041, Prachnerova 642/10, Praha 5;
+  info@hledammotory.cz, +420 724 704 764. UI copy in Czech (cs) / German (de-AT).
+- **Baseline canvas** of the current site (desktop 1440 + mobile 390, all templates + states):
+  [Hledám motory: current site](https://claude.ai/artifact/U9BCiLh18H5brvMjn8fSvr)
+
 ## Automation conventions (AI agents)
 
 This repo is worked on by scheduled Claude Code agents (see `.claude/agents/`):

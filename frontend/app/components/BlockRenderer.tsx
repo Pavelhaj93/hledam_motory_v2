@@ -14,6 +14,15 @@ import CategoryGrid from '@/app/components/CategoryGrid'
 import FeatureGrid from '@/app/components/FeatureGrid'
 import CtaBanner from '@/app/components/CtaBanner'
 import CookieSettingsButtonBlock from '@/app/components/CookieSettingsButtonBlock'
+import HeroInquiry from '@/app/components/blocks/HeroInquiry'
+import TrustStrip from '@/app/components/blocks/TrustStrip'
+import BrandGrid from '@/app/components/blocks/BrandGrid'
+import LatestInStock from '@/app/components/blocks/LatestInStock'
+import StepsSection from '@/app/components/blocks/StepsSection'
+import RefurbIncluded from '@/app/components/blocks/RefurbIncluded'
+import ReviewsSection from '@/app/components/blocks/ReviewsSection'
+import FaqSection from '@/app/components/blocks/FaqSection'
+import CallBand from '@/app/components/blocks/CallBand'
 import {dataAttr} from '@/sanity/lib/utils'
 
 type BlocksType = {
@@ -47,6 +56,16 @@ const Blocks: BlocksType = {
   featureGrid: FeatureGrid,
   ctaBanner: CtaBanner,
   cookieSettingsButton: CookieSettingsButtonBlock,
+  // 2026-12 redesign
+  heroInquiry: HeroInquiry,
+  trustStrip: TrustStrip,
+  brandGrid: BrandGrid,
+  latestInStock: LatestInStock,
+  stepsSection: StepsSection,
+  refurbIncludedSection: RefurbIncluded,
+  reviewsSection: ReviewsSection,
+  faqSection: FaqSection,
+  callBand: CallBand,
 }
 
 /**

@@ -21,6 +21,7 @@ import {categoryGrid} from './objects/categoryGrid'
 import {featureGrid} from './objects/featureGrid'
 import {ctaBanner} from './objects/ctaBanner'
 import {cookieSettingsButton} from './objects/cookieSettingsButton'
+import {homeBlocks, faqItem, brandLandingCopy} from './objects/homeBlocks'
 import {settings} from './singletons/settings'
 import {homepage} from './singletons/homepage'
 import {link} from './objects/link'
@@ -59,5 +60,8 @@ export const schemaTypes = [
   featureGrid,
   ctaBanner,
   cookieSettingsButton,
+  ...homeBlocks,
+  faqItem,
+  brandLandingCopy,
   link,
 ]

@@ -15,6 +15,8 @@ import DraftModeToast from '@/app/components/DraftModeToast'
 import Footer from '@/app/components/Footer'
 import Header from '@/app/components/Header'
 import CookieBanner from '@/app/components/CookieBanner'
+import MobileActionBar from '@/app/components/MobileActionBar'
+import {DEFAULT_PHONE} from '@/app/lib/siteDefaults'
 import ConversionTracking from '@/app/components/ConversionTracking'
 import * as demo from '@/sanity/lib/demo'
 import {sanityFetch, SanityLive} from '@/sanity/lib/live'
@@ -222,7 +224,11 @@ export default async function RootLayout({
             <SanityLive onError={handleError} />
             <Header settings={settings || undefined} brands={brands || []} />
             <main className="min-h-[calc(100vh-29rem)]">{children}</main>
-            <Footer settings={settings || undefined} brands={brands || []} />
+            {/* Bottom padding on mobile so the sticky action bar never covers the footer. */}
+            <div className="bg-gray-800 pb-[84px] lg:pb-0">
+              <Footer settings={settings || undefined} brands={brands || []} />
+            </div>
+            <MobileActionBar phone={settings?.phone || DEFAULT_PHONE} />
             <CookieBanner isDraftMode={isDraftMode} />
             <ConversionTracking />
           </section>

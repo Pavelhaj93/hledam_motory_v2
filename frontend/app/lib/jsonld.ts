@@ -123,3 +123,21 @@ export function organizationJsonLd(phone: string | null | undefined, locale: Loc
         : 'Největší online katalog repasovaných a nových motorů, turbodmychadel a motorových hlav pro osobní automobily v České republice.',
   }
 }
+
+/** FAQPage structured data for a list of plain-text questions and answers. */
+export function faqJsonLd(items: Array<{question?: string | null; answer?: string | null}>, locale: Locale) {
+  const entities = items
+    .filter((i) => i.question && i.answer)
+    .map((i) => ({
+      '@type': 'Question',
+      'name': i.question,
+      'acceptedAnswer': {'@type': 'Answer', 'text': i.answer},
+    }))
+  if (!entities.length) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'inLanguage': inLanguageFor(locale),
+    'mainEntity': entities,
+  }
+}

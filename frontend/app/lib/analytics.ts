@@ -14,3 +14,23 @@ export function trackEvent(name: string, params: EventParams = {}): void {
     gtag('event', name, params)
   }
 }
+
+/**
+ * Sklik phone-call conversion (ID 100221747). GA4 `click_phone` is sent for every tel: link by
+ * <ConversionTracking>, so call this only for the Sklik hit.
+ */
+export function trackPhoneClick(): void {
+  if (typeof window === 'undefined') return
+  const w = window as unknown as {
+    sznIVA?: {IS: {updateIdentities: (v: {eid: null}) => void}}
+    rc?: {conversionHit: (v: {id: number; value: null; consent: null}) => void}
+  }
+  if (w.sznIVA && w.rc) {
+    try {
+      w.sznIVA.IS.updateIdentities({eid: null})
+      w.rc.conversionHit({id: 100221747, value: null, consent: null})
+    } catch (e) {
+      console.error('Sklik tracking error:', e)
+    }
+  }
+}

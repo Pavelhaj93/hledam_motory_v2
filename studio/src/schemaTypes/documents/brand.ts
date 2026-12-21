@@ -39,6 +39,18 @@ export default defineType({
       description:
         'Označit jako populární pro zobrazení v doporučených sekcích značek (patička, zvýraznění katalogu)',
     }),
+    defineField({
+      name: 'landing',
+      title: 'Stránka značky (SEO)',
+      description:
+        'Texty pro stránku /motory/[značka] (cs) a /motoren/[značka] (de-AT). Vše je nepovinné, prázdná pole nahradí výchozí texty.',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'cs', title: 'Čeština', type: 'brandLandingCopy'}),
+        defineField({name: 'deAT', title: 'Deutsch (Österreich)', type: 'brandLandingCopy'}),
+      ],
+    }),
   ],
   preview: {
     select: {

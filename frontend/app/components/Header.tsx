@@ -3,18 +3,22 @@
 import {useState, useEffect, useRef} from 'react'
 import {useLocale, useTranslations} from 'next-intl'
 import {Link} from '@/i18n/navigation'
-import {Mail, Phone, Menu, X, ChevronDown} from 'lucide-react'
+import {Mail, Phone, Menu, X, ChevronDown, Check} from 'lucide-react'
 import Image from 'next/image'
 import BrandSelector from './BrandSelector'
 import LocaleSwitcher from './LocaleSwitcher'
 import {AllBrandsWithLogosQueryResult} from '@/sanity.types'
 import {Button} from './ui/button'
 import {brandName, contactEmail, logoSrc, type Locale} from '@/app/lib/i18n'
+import {trackPhoneClick} from '@/app/lib/analytics'
+import {DEFAULT_PHONE, DEFAULT_WARRANTY_MONTHS} from '@/app/lib/siteDefaults'
 
 interface HeaderProps {
   settings?: {
     title?: string | null
     phone?: string | null
+    warrantyMonths?: number | null
+    openingHours?: string | null
   } | null
   brands: AllBrandsWithLogosQueryResult
 }
@@ -36,7 +40,6 @@ const CATEGORY_HREFS = {
   'stare-motory': '/katalog/stare-motory',
 } as const
 
-// Client-side Header Component
 export default function Header({settings, brands}: HeaderProps) {
   const t = useTranslations('Common')
   const locale = useLocale() as Locale
@@ -46,7 +49,9 @@ export default function Header({settings, brands}: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
-  const phone = settings?.phone || '+420 792 644 755'
+  const phone = settings?.phone || DEFAULT_PHONE
+  const tel = `tel:${phone.replace(/\s/g, '')}`
+  const warrantyMonths = settings?.warrantyMonths ?? DEFAULT_WARRANTY_MONTHS
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -68,96 +73,74 @@ export default function Header({settings, brands}: HeaderProps) {
     }
   }, [])
 
-  const handlePhoneClick = () => {
-    // Track Sklik phone call conversion (ID: 100221747)
-    if (typeof window !== 'undefined' && (window as any).sznIVA && (window as any).rc) {
-      try {
-        ;(window as any).sznIVA.IS.updateIdentities({
-          eid: null,
-        })
-
-        const conversionConf = {
-          id: 100221747,
-          value: null,
-          consent: null,
-        }
-        ;(window as any).rc.conversionHit(conversionConf)
-      } catch (e) {
-        console.error('Sklik tracking error:', e)
-      }
-    }
-  }
+  const usps = [
+    tHeader('uspWarranty', {months: warrantyMonths}),
+    tHeader('uspVin'),
+    tHeader('uspDelivery'),
+  ]
 
   return (
-    <header className="bg-white shadow-sm border-b-2 border-red-600 sticky top-0 z-40">
-      <div className="mx-auto container px-4 ">
-        <div className="flex h-20 justify-between items-center">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
-              <Image
-                src={logoSrc[locale]}
-                alt={`${brandName[locale]} – ${t('logoTagline')}`}
-                width={240}
-                height={60}
-                className="h-20 w-auto hover:scale-105 transition-transform"
-              />
-            </Link>
+    <header className="sticky top-0 z-40 bg-white shadow-sm">
+      {/* Top bar (desktop): promises, opening hours, language */}
+      <div className="hidden bg-gray-950 text-[13px] text-gray-300 lg:block">
+        <div className="container flex h-9 items-center justify-between">
+          <ul className="flex gap-5">
+            {usps.map((usp) => (
+              <li key={usp} className="flex items-center gap-1.5">
+                <Check className="size-3.5 text-green-400" aria-hidden />
+                {usp}
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-4">
+            {settings?.openingHours && <span>{settings.openingHours}</span>}
+            <LocaleSwitcher tone="dark" />
           </div>
+        </div>
+      </div>
 
-          {/* Contact Info - Hidden on mobile */}
-          <div className="hidden lg:flex items-center space-x-6 text-gray-600">
-            <a
-              href={`tel:${phone.replace(/\s/g, '')}`}
-              onClick={handlePhoneClick}
-              className="flex items-center space-x-2 hover:text-red-600"
-            >
-              <Phone className="size-5 text-red-600" />
-              <span>{phone}</span>
-            </a>
-            <a
-              href={`mailto:${email}`}
-              className="flex items-center space-x-2 hover:text-red-600"
-            >
-              <Mail className="size-5 text-red-600" />
-              <span>{email}</span>
-            </a>
-          </div>
+      <div className="border-b-2 border-red-600">
+        <div className="container flex h-16 items-center justify-between gap-6 lg:h-20">
+          <Link href="/" className="flex shrink-0 items-center">
+            <Image
+              src={logoSrc[locale]}
+              alt={`${brandName[locale]} – ${t('logoTagline')}`}
+              width={240}
+              height={60}
+              priority
+              className="h-14 w-auto lg:h-[72px]"
+            />
+          </Link>
 
-          {/* Navigation - Hidden on mobile */}
-          <nav className="hidden lg:flex items-center space-x-6">
-            <Link href="/" className="text-gray-900 hover:text-red-600 font-medium">
-              {t('home')}
-            </Link>
-            <Link href="/o-nas" className="text-gray-900 hover:text-red-600 font-medium">
-              {t('about')}
-            </Link>
+          {/* Navigation (desktop) */}
+          <nav className="hidden items-center gap-7 font-semibold text-gray-900 lg:flex">
             <div className="relative group" ref={dropdownRef}>
-              <div className="flex items-center">
-                <Link href="/katalog" className="text-gray-900 hover:text-red-600 font-medium">
+              <div className="flex items-center gap-1">
+                <Link href="/katalog" className="hover:text-red-600">
                   {t('catalog')}
                 </Link>
                 <button
+                  type="button"
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                   aria-haspopup="true"
                   aria-expanded={isDropdownOpen}
                   aria-controls="katalog-dropdown"
                   aria-label={tHeader('toggleCatalogMenu')}
-                  className="ml-1 text-gray-500 hover:text-red-600"
+                  className="text-gray-500 hover:text-red-600"
                 >
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronDown className="size-4" />
                 </button>
               </div>
               <div
                 id="katalog-dropdown"
-                className={`absolute top-full left-0 mt-1 w-48 bg-white shadow-lg border rounded-md transition-all duration-200 z-50 ${isDropdownOpen ? 'opacity-100 visible' : 'opacity-0 invisible group-hover:opacity-100 group-hover:visible'}`}
+                className={`absolute left-0 top-full z-50 mt-1 w-56 rounded-md border bg-white shadow-lg transition-all duration-200 ${isDropdownOpen ? 'visible opacity-100' : 'invisible opacity-0 group-hover:visible group-hover:opacity-100'}`}
               >
                 <div className="py-2">
                   {CATEGORY_KEYS.map((key) => (
                     <Link
                       key={key}
                       href={CATEGORY_HREFS[key]}
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      className="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
                     >
                       {tCat(key)}
                     </Link>
@@ -165,46 +148,77 @@ export default function Header({settings, brands}: HeaderProps) {
                 </div>
               </div>
             </div>
-            <Link href="/kontakt">
-              <Button size="lg">{t('contact')}</Button>
+            <Link href={{pathname: '/', hash: 'jak-to-funguje'}} className="hover:text-red-600">
+              {tHeader('howItWorks')}
             </Link>
-            <LocaleSwitcher />
+            <Link href="/o-nas" className="hover:text-red-600">
+              {t('about')}
+            </Link>
+            <Link href="/kontakt" className="hover:text-red-600">
+              {t('contact')}
+            </Link>
           </nav>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center gap-2">
-            <LocaleSwitcher />
+          {/* Phone + inquiry (desktop) */}
+          <div className="hidden items-center gap-5 lg:flex">
+            <a
+              href={tel}
+              onClick={() => trackPhoneClick()}
+              className="group flex items-center gap-2.5 text-gray-900"
+            >
+              <span className="flex size-10 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <Phone className="size-[18px]" aria-hidden />
+              </span>
+              <span>
+                <span className="block text-xs leading-tight text-gray-500">{tHeader('adviseNow')}</span>
+                <span className="block text-[17px] font-extrabold leading-snug group-hover:text-red-600">
+                  {phone}
+                </span>
+              </span>
+            </a>
+            <Link
+              href="/kontakt"
+              className="inline-flex h-12 items-center rounded-md bg-primary px-[22px] font-bold text-white transition-colors hover:bg-red-700"
+            >
+              {tHeader('inquiryCta')}
+            </Link>
+          </div>
+
+          {/* Mobile: call + menu */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={tel}
+              onClick={() => trackPhoneClick()}
+              aria-label={tHeader('callAria', {phone})}
+              className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-red-600 text-red-600"
+            >
+              <Phone className="size-5" aria-hidden />
+            </a>
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMobileMenuOpen ? tHeader('closeMenu') : tHeader('openMenu')}
-              className="text-gray-900 hover:text-red-600"
+              className="flex size-11 items-center justify-center text-gray-900 hover:text-red-600"
             >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMobileMenuOpen ? <X className="size-6" /> : <Menu className="size-[26px]" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <div id="mobile-menu" className="lg:hidden border-t border-gray-200 py-4">
+          <div id="mobile-menu" className="container border-t border-gray-200 py-4 lg:hidden">
             <div className="space-y-4">
               <Link
-                href="/"
-                className="block text-gray-900 hover:text-red-600 font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {t('home')}
-              </Link>
-              <Link
                 href="/katalog"
-                className="block text-gray-900 hover:text-red-600 font-medium"
+                className="block font-medium text-gray-900 hover:text-red-600"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {t('catalog')}
               </Link>
-              <div className="pl-4 space-y-2">
+              <div className="space-y-2 pl-4">
                 {CATEGORY_KEYS.map((key) => (
                   <Link
                     key={key}
@@ -216,10 +230,23 @@ export default function Header({settings, brands}: HeaderProps) {
                   </Link>
                 ))}
               </div>
+              <Link
+                href={{pathname: '/', hash: 'jak-to-funguje'}}
+                className="block font-medium text-gray-900 hover:text-red-600"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {tHeader('howItWorks')}
+              </Link>
+              <Link
+                href="/o-nas"
+                className="block font-medium text-gray-900 hover:text-red-600"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {t('about')}
+              </Link>
 
-              {/* Popular Brands */}
-              <div className="pt-4 border-t border-gray-200">
-                <h3 className="text-sm font-medium text-gray-900 mb-2">{tHeader('popularBrands')}</h3>
+              <div className="border-t border-gray-200 pt-4">
+                <h3 className="mb-2 text-sm font-medium text-gray-900">{tHeader('popularBrands')}</h3>
                 <BrandSelector
                   brands={brands}
                   layout="compact"
@@ -229,28 +256,31 @@ export default function Header({settings, brands}: HeaderProps) {
                 />
               </div>
 
-              {/* Contact info in mobile menu */}
-              <div className="pt-4 border-t border-gray-200 space-y-2">
+              <div className="space-y-2 border-t border-gray-200 pt-4">
                 <a
-                  href={`mailto:${email}`}
-                  className="flex items-center space-x-2 text-sm text-gray-600 hover:text-red-600"
+                  href={tel}
+                  onClick={() => trackPhoneClick()}
+                  className="flex items-center gap-2 text-sm text-gray-600 hover:text-red-600"
                 >
-                  <Mail className="h-4 w-4" />
-                  <span>{email}</span>
-                </a>
-                <a
-                  href={`tel:${phone.replace(/\s/g, '')}`}
-                  onClick={handlePhoneClick}
-                  className="flex items-center space-x-2 text-sm text-gray-600 hover:text-red-600"
-                >
-                  <Phone className="h-4 w-4" />
+                  <Phone className="size-4" />
                   <span>{phone}</span>
                 </a>
+                <a
+                  href={`mailto:${email}`}
+                  className="flex items-center gap-2 text-sm text-gray-600 hover:text-red-600"
+                >
+                  <Mail className="size-4" />
+                  <span>{email}</span>
+                </a>
+                {settings?.openingHours && <p className="text-sm text-gray-500">{settings.openingHours}</p>}
               </div>
 
-              <Link href="/kontakt" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button size="lg">{t('contact')}</Button>
-              </Link>
+              <div className="flex items-center justify-between gap-4">
+                <Link href="/kontakt" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button size="lg">{tHeader('inquiryCta')}</Button>
+                </Link>
+                <LocaleSwitcher />
+              </div>
             </div>
           </div>
         )}
